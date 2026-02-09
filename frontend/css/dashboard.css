@@ -1,0 +1,7 @@
+.riskbox{text-align:center}
+#riskCircle{width:160px;height:160px;border-radius:50%;margin:auto;background:#123}
+#riskText{display:flex;height:100%;align-items:center;justify-content:center;font-size:22px}
+#riskScore{font-size:40px;margin-top:10px}
+.safe{background:#143a2b}
+.suspicious{background:#4a3a12}
+.attack{background:#4a1212}
