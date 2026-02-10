@@ -1,0 +1,35 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+
+  <link rel="stylesheet" href="{% static 'frontend/css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'frontend/css/dashboard.css' %}">
+</head>
+
+<body>
+  <div class="content">
+    <h2>Risk Overview</h2>
+
+    <div class="card riskbox">
+      <div id="riskCircle"><span id="riskText">SAFE</span></div>
+      <div id="riskScore">0</div>
+    </div>
+
+    <div class="card">
+      <h3>File Activity Over Time</h3>
+      <canvas id="activityChart" height="100"></canvas>
+    </div>
+  </div>
+
+  <!-- ✅ Chart.js must load before dashboard.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- ✅ api.js must load before dashboard.js -->
+  <script src="{% static 'frontend/js/api.js' %}"></script>
+  <script src="{% static 'frontend/js/dashboard.js' %}"></script>
+</body>
+</html>
