@@ -1,7 +1,153 @@
-.alert {
-  background: #2a1b1b;
-  padding: 10px;
-  border-radius: 8px;
-  margin-bottom: 10px;
-  border-left: 4px solid #ff4d4d;
+/* ===============================
+   ALERTS PAGE — MATCH DASHBOARD STYLE
+   File: backend/static/frontend/css/alerts.css
+=================================*/
+
+.content {
+  padding: 30px;
+  color: #e6f1ff;
+}
+
+/* Card container (same as dashboard) */
+.card {
+  background: #111c26;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* ===============================
+   HEADER ROW
+=================================*/
+.alerts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.alerts-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Clear button (dashboard-like subtle) */
+.btn-clear {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.08s ease;
+}
+
+.btn-clear:hover {
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.btn-clear:active {
+  transform: translateY(1px);
+}
+
+/* ===============================
+   ALERT LIST
+=================================*/
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Individual alert item */
+.alert-item {
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 6px solid transparent;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.12s ease, background 0.2s ease;
+}
+
+.alert-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+/* Alert title line */
+.alert-item > div:first-child {
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.alert-item strong {
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+/* Timestamp/meta */
+.alert-meta {
+  opacity: 0.75;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+/* Empty state */
+.empty {
+  opacity: 0.7;
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+/* ===============================
+   LEVEL COLORS (SAFE/SUSPICIOUS/CRITICAL)
+=================================*/
+.level-SAFE {
+  border-left-color: #1dd1a1; /* matches dashboard safe border */
+}
+
+.level-SUSPICIOUS {
+  border-left-color: #feca57; /* matches dashboard suspicious border */
+}
+
+.level-CRITICAL {
+  border-left-color: #ff6b6b; /* matches dashboard critical border */
+  animation: pulseCritical 1.5s infinite;
+}
+
+/* Subtle critical pulse like dashboard */
+@keyframes pulseCritical {
+  0%   { box-shadow: 0 0 10px rgba(255, 107, 107, 0.30), 0 6px 14px rgba(0,0,0,0.25); }
+  50%  { box-shadow: 0 0 22px rgba(255, 107, 107, 0.65), 0 6px 14px rgba(0,0,0,0.25); }
+  100% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.30), 0 6px 14px rgba(0,0,0,0.25); }
+}
+
+/* ===============================
+   RESPONSIVE
+=================================*/
+@media (max-width: 768px) {
+  .content {
+    padding: 18px;
+  }
+
+  .alerts-header h2 {
+    font-size: 20px;
+  }
+
+  .btn-clear {
+    padding: 9px 12px;
+    border-radius: 10px;
+  }
+
+  .alert-item {
+    padding: 12px 14px;
+  }
 }

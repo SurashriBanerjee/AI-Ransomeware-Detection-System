@@ -7,6 +7,7 @@ class FileActivity(models.Model):
         ("RENAME", "Rename"),
         ("DELETE", "Delete"),
         ("CREATE", "Create"),
+        ("ENCRYPT", "Encrypt"),
     ]
 
     filename = models.CharField(max_length=255)

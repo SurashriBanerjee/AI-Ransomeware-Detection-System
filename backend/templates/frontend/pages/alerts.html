@@ -2,20 +2,74 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Alerts</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RansomGuard • Alerts</title>
 
+  <!-- Main + Alerts CSS -->
   <link rel="stylesheet" href="{% static 'frontend/css/main.css' %}">
   <link rel="stylesheet" href="{% static 'frontend/css/alerts.css' %}">
+
+  <!-- Minimal extra styling (works even if alerts.css is empty) -->
+  <style>
+    .alerts-header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:14px;
+    }
+    .btn-clear{
+      padding:10px 14px; border-radius:10px;
+      border:1px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.06); color:#fff; cursor:pointer;
+    }
+    .btn-clear:hover{ background:rgba(255,255,255,.10); }
+
+    .alert-item{
+      border-radius:14px; padding:14px 16px; margin:12px 0;
+      border-left:6px solid transparent;
+      background:rgba(255,255,255,.04);
+    }
+    .alert-meta{ opacity:.75; font-size:12px; margin-top:6px; }
+
+    /* Level colors */
+    .level-SAFE{ border-left-color:#22c55e; }
+    .level-SUSPICIOUS{ border-left-color:#f59e0b; }
+    .level-CRITICAL{ border-left-color:#ef4444; }
+
+    .empty{ opacity:.7; padding:18px; }
+  </style>
 </head>
+
 <body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>RansomGuard</h2>
+      <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/alerts/" class="active">Alerts</a>
+        <a href="/logs/">Logs</a>
+        <a href="/system-status/">System Status</a>
+      </nav>
+    </aside>
 
-<div class="content">
-  <h2>Alerts</h2>
-  <div id="alerts"></div>
-</div>
+    <!-- Main content -->
+    <main class="content">
+      <div class="alerts-header">
+        <h2>Alerts</h2>
+        <button id="clearAlertsBtn" class="btn-clear">Clear Alerts</button>
+      </div>
 
-<script src="{% static 'frontend/js/alerts.js' %}"></script>
+      <div class="card">
+        <!-- alerts.js will render alerts here -->
+        <div id="alertsList" class="alerts-list">
+          <div class="empty">Loading alerts…</div>
+        </div>
+      </div>
+    </main>
+  </div>
 
+  <!-- JS -->
+  <script src="{% static 'frontend/js/alerts.js' %}"></script>
 </body>
 </html>

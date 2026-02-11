@@ -2,18 +2,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>File Logs</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>RansomGuard • Logs</title>
 
-  <link rel="stylesheet" href="{% static 'frontend/css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'frontend/css/main.css' %}">
+
+    <style>
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .pill{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:8px 14px;
+            border-radius:999px;
+            background:rgba(255,255,255,.06);
+            border:1px solid rgba(255,255,255,.12);
+            font-size:14px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:left;
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        th{
+            opacity:.8;
+            font-weight:600;
+        }
+
+        tr:hover{
+            background:rgba(255,255,255,.04);
+        }
+
+        .muted{
+            opacity:.6;
+        }
+
+        .card{
+            padding:20px;
+        }
+    </style>
 </head>
-<body>
 
-<div class="content">
-  <h2>File Logs</h2>
-  <table id="logTable"></table>
+<body>
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>RansomGuard</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/alerts/">Alerts</a>
+            <a href="/logs/" class="active">Logs</a>
+            <a href="/system-status/">System Status</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <div class="topbar">
+            <h2>File Activity Logs</h2>
+            <div class="pill">
+                Total Logs: <span id="logsTotal">0</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="muted">
+                Live data from <code>/api/logs/</code> • Auto refresh every 3 seconds
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Filename</th>
+                        <th>Event</th>
+                        <th>Process</th>
+                    </tr>
+                </thead>
+                <tbody id="logBody">
+                    <tr>
+                        <td colspan="4" class="muted">Loading logs...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
 </div>
 
+<!-- Connect JS -->
 <script src="{% static 'frontend/js/logs.js' %}"></script>
 
 </body>

@@ -1,72 +1,220 @@
-/* Risk meter container */
+/* ===============================
+   DESIGN TOKENS (PRODUCTION FEEL)
+=================================*/
+:root {
+  --bg: #0b1420;
+  --panel: #111c26;
+  --panel-2: #0f1a24;
+
+  --text: #e6f1ff;
+  --muted: rgba(230, 241, 255, 0.72);
+
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --shadow-soft: 0 6px 18px rgba(0, 0, 0, 0.35);
+
+  --radius: 16px;
+
+  --safe-bg: #143a2b;
+  --safe-border: #1dd1a1;
+
+  --sus-bg: #4a3a12;
+  --sus-border: #feca57;
+
+  --crit-bg: #4a1212;
+  --crit-border: #ff6b6b;
+
+  --badge: #d63031;
+}
+
+/* ===============================
+   BASE
+=================================*/
+html, body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.content {
+  padding: 30px;
+  color: var(--text);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Improve overall readability */
+h1, h2, h3, h4 {
+  letter-spacing: 0.2px;
+}
+
+small, .muted {
+  color: var(--muted);
+}
+
+/* ===============================
+   CARDS / PANELS
+=================================*/
+.card {
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+  transition: 180ms ease;
+}
+
+/* ===============================
+   TOP HEADER ALERT LINK + BADGE
+=================================*/
+.alert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.alert-link:hover {
+  color: var(--text);
+}
+
+/* Badge (counter) */
+.alert-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 30px;
+  height: 24px;
+  padding: 0 10px;
+
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--badge);
+
+  box-shadow: 0 8px 18px rgba(214, 48, 49, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ===============================
+   RISK METER
+=================================*/
 .riskbox {
   text-align: center;
+  padding: 10px 0;
 }
 
-/* Circular risk indicator */
 #riskCircle {
-  width: 160px;
-  height: 160px;
+  width: 175px;
+  height: 175px;
   border-radius: 50%;
-  margin: 0 auto;
-  background: #123;
+  margin: 22px auto;
 
-  /* Smooth UI polish */
-  display: grid;
-  place-items: center;
-  transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
-}
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-/* Risk label text inside circle */
-#riskText {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  color: #ffffff;
-  text-transform: uppercase;
-  user-select: none;
-}
-
-/* Numeric risk score */
-#riskScore {
-  font-size: 42px;
+  font-size: 18px;
   font-weight: 800;
-  margin-top: 12px;
-  line-height: 1;
-  color: #e6f1ff;
+  letter-spacing: 1px;
+
+  border: 6px solid transparent;
+  transition: background 220ms ease, box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+  will-change: transform;
 }
 
-/* States (class names must match JS) */
+/* Score number */
+#riskScore {
+  font-size: 48px;
+  font-weight: 900;
+  margin-top: 8px;
+  line-height: 1;
+}
+
+/* Label text */
+#riskText {
+  font-size: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ===============================
+   RISK STATES
+=================================*/
 .safe {
-  background: #143a2b;
-  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  background: var(--safe-bg);
+  border-color: var(--safe-border);
+  box-shadow: 0 0 18px rgba(29, 209, 161, 0.35);
 }
 
 .suspicious {
-  background: #4a3a12;
-  box-shadow: 0 0 18px rgba(255, 193, 7, 0.25);
+  background: var(--sus-bg);
+  border-color: var(--sus-border);
+  box-shadow: 0 0 18px rgba(254, 202, 87, 0.35);
 }
 
 .attack {
-  background: #4a1212;
-  box-shadow: 0 0 22px rgba(255, 77, 77, 0.35);
+  background: var(--crit-bg);
+  border-color: var(--crit-border);
+  box-shadow: 0 0 26px rgba(255, 107, 107, 0.55);
+  animation: pulseRed 1.6s infinite;
 }
 
-/* Optional hover feedback (feels premium, not distracting) */
-#riskCircle:hover {
+/* Optional: slight "threat shake" when critical (subtle) */
+.attack:hover {
   transform: scale(1.02);
 }
 
-/* Responsive: smaller screens */
-@media (max-width: 480px) {
+/* Critical pulse */
+@keyframes pulseRed {
+  0%   { box-shadow: 0 0 16px rgba(255, 107, 107, 0.45); }
+  50%  { box-shadow: 0 0 34px rgba(255, 107, 107, 0.85); }
+  100% { box-shadow: 0 0 16px rgba(255, 107, 107, 0.45); }
+}
+
+/* ===============================
+   CHART
+=================================*/
+#activityChart {
+  margin-top: 10px;
+  width: 100%;
+  height: auto;
+}
+
+/* Chart container spacing if needed */
+.chart-wrap {
+  margin-top: 10px;
+}
+
+/* ===============================
+   RESPONSIVE
+=================================*/
+@media (max-width: 992px) {
+  .content {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 768px) {
   #riskCircle {
-    width: 130px;
-    height: 130px;
+    width: 145px;
+    height: 145px;
   }
-  #riskText {
-    font-size: 18px;
-  }
+
   #riskScore {
     font-size: 36px;
+  }
+
+  .card {
+    padding: 18px;
   }
 }
